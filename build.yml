@@ -1,0 +1,19 @@
+name: Build MelodyForge
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MelodyForge-Windows
+          path: |
+            build/MelodyForge_artefacts/Release/VST3
+            build/MelodyForge_artefacts/Release/Standalone
